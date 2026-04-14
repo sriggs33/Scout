@@ -117,9 +117,8 @@ def _current_season() -> str:
 
 class FBrefScraper:
     def __init__(self):
-        cache_dir = Path(settings.FBREF_CACHE_DIR)
-        cache_dir.mkdir(parents=True, exist_ok=True)
-        sd.set_data_dir(str(cache_dir))
+        self._cache_dir = Path(settings.FBREF_CACHE_DIR)
+        self._cache_dir.mkdir(parents=True, exist_ok=True)
 
     # ------------------------------------------------------------------
     # Public entry point
@@ -172,7 +171,7 @@ class FBrefScraper:
         logger.info(f"Scraping {league_id} {season}")
 
         try:
-            fbref = sd.FBref(leagues=league_id, seasons=season)
+            fbref = sd.FBref(leagues=league_id, seasons=season, data_dir=self._cache_dir / "FBref")
 
             player_stats = self._fetch_player_stats(fbref)
             team_stats   = self._fetch_team_stats(fbref)
